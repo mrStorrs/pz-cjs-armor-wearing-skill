@@ -1,0 +1,28 @@
+VERSION = 1,
+
+option cjsArmorWearingSkill.XpModifier
+{
+	type = double,
+	min = 0.1,
+	max = 10,
+	default = 1,
+	page = AWS_Settings,
+	translation = AWS_XpModifier,
+}
+
+option cjsArmorWearingSkill.DisableRunSpeedReduce
+{
+	type = boolean,
+	default = false,
+	page = AWS_Settings,
+	translation = AWS_Disable_Run_Speed_Reduce,
+}
+
+option cjsArmorWearingSkill.DisableCombatSpeedReduce
+{
+	type = boolean,
+	default = false,
+	page = AWS_Settings,
+	translation = AWS_Disable_Combat_Speed_Reduce,
+}
+

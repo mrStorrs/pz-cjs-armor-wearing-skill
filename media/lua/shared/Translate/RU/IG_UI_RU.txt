@@ -1,0 +1,4 @@
+IGUI_RU = {
+    IGUI_perks_cjsArmorWearing = "Ношение брони",
+	IGUI_perks_cjsArmorWearing_Description = "Уменьшает дискомфорт от ношения брони."
+}

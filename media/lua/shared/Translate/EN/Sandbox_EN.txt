@@ -1,0 +1,7 @@
+Sandbox_EN = {
+	Sandbox_AWS_Settings = "CJS Armor Wearing Skill",
+
+	Sandbox_AWS_Disable_Run_Speed_Reduce = "Disable run speed penalty reduction",
+	Sandbox_AWS_Disable_Combat_Speed_Reduce = "Disable combat speed penalty reduction",
+	Sandbox_AWS_XpModifier = "Armor wearing XP modifier"
+}

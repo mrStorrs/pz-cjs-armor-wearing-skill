@@ -1,0 +1,4 @@
+IGUI_RU = {
+    IGUI_perks_cjsArmorWearing = "Ношение брони CJS",
+	IGUI_perks_cjsArmorWearing_Description = "Уменьшает штрафы брони к скорости передвижения и атаки."
+}

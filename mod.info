@@ -1,0 +1,5 @@
+name=CJS Armor Wearing Skill
+id=cjsArmorWearingSkill
+description=Skill for wearing armor with optimized CJS debuff handling.
+poster=poster.png
+author=CJ Storrs

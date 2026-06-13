@@ -1,0 +1,7 @@
+Sandbox_RU = {
+	Sandbox_AWS_Settings = "Навык ношения брони",
+
+	Sandbox_AWS_Disable_Run_Speed_Reduce = "Отключить уменьшение скорости бега",
+	Sandbox_AWS_Disable_Combat_Speed_Reduce = "Отключить уменьшение скорости атаки",
+	Sandbox_AWS_XpModifier = "Множитель опыта для навыка ношения брони"
+}

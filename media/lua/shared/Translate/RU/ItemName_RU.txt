@@ -1,0 +1,7 @@
+ItemName_RU = {
+	ItemName_cjsArmorWearing.BookArmorWearing1 = "Курсы ношения брони. Том 1"
+	ItemName_cjsArmorWearing.BookArmorWearing2 = "Курсы ношения брони. Том 2"
+	ItemName_cjsArmorWearing.BookArmorWearing3 = "Курсы ношения брони. Том 3"
+	ItemName_cjsArmorWearing.BookArmorWearing4 = "Курсы ношения брони. Том 4"
+	ItemName_cjsArmorWearing.BookArmorWearing5 = "Курсы ношения брони. Том 5"
+}

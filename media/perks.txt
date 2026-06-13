@@ -1,0 +1,19 @@
+VERSION = 1,
+
+perk cjsArmorWearing
+{
+	parent = Combat,
+	name = cjsArmorWearing
+	translation = cjsArmorWearing,
+	passive = false,
+	xp1 = 50,
+	xp2 = 75,
+	xp3 = 100,
+	xp4 = 125,
+	xp5 = 150,
+	xp6 = 175,
+	xp7 = 200,
+	xp8 = 250,
+	xp9 = 300,
+	xp10 = 350,
+}
