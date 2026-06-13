@@ -18,6 +18,51 @@ local function resolvePlayer(character)
     return getPlayer()
 end
 
+local function getTraitMultiplier(player, perk)
+    local multiplier = 1
+
+    if player:HasTrait("FastLearner") then
+        multiplier = 1.3
+    end
+
+    if player:HasTrait("SlowLearner") then
+        multiplier = 0.7
+    end
+
+    if player:HasTrait("Pacifist") and (perk:getParent() == Perks.Combat or perk == Perks.Aiming) then
+        multiplier = multiplier * 0.75
+    end
+
+    return multiplier
+end
+
+local function getXpBoostMultiplier(player, perk)
+    local xp = player:getXp()
+    local xpBoostId = xp and xp:getPerkBoost(perk) or 1
+
+    if xpBoostId == 0 then return 0.25 end
+    if xpBoostId == 2 then return 1.33 end
+    if xpBoostId == 3 then return 1.66 end
+
+    return 1
+end
+
+local function awardArmorWearingXP(player, amount)
+    if not player or amount <= 0 then return end
+
+    local perk = Perks.cjsArmorWearing
+    local xp = player:getXp()
+    if not xp then return end
+
+    local sandboxMultiplier = SandboxVars.XpMultiplier or 1
+    local traitMultiplier = getTraitMultiplier(player, perk)
+    local xpBoostMultiplier = getXpBoostMultiplier(player, perk)
+    local skillBookMultiplier = math.max(1, xp:getMultiplier(perk) or 1)
+    local adjustedAmount = amount * sandboxMultiplier * traitMultiplier * xpBoostMultiplier * skillBookMultiplier
+
+    xp:AddXP(perk, adjustedAmount, false, false, true)
+end
+
 local function giveArmorWearingXP()
     local player = resolvePlayer()
     if not player then return end
@@ -27,7 +72,7 @@ local function giveArmorWearingXP()
 
     local oldLevel = player:getPerkLevel(Perks.cjsArmorWearing)
     local xpModifier = getSandboxVars().XpModifier or 1
-    player:getXp():AddXP(Perks.cjsArmorWearing, xpScore * xpModifier)
+    awardArmorWearingXP(player, xpScore * xpModifier)
 
     if player:getPerkLevel(Perks.cjsArmorWearing) ~= oldLevel then
         clothingReductions.invalidate()

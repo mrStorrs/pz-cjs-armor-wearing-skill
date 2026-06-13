@@ -134,15 +134,17 @@ function ClothingReductions.refreshPlayer(player, force)
     ClothingReductions.lastRefreshAt = getTimestamp()
 end
 
-local function getPenaltyScore(item, debuffType)
-    local getterMethod = "get" .. debuffType .. "Modifier"
-    local baseValue = getBaseModifier(item, debuffType, getterMethod)
-
-    if not baseValue or baseValue <= 0 or baseValue >= 1 then
+local function getDiscomfortScore(item)
+    if not item or not item.getDiscomfortModifier then
         return 0
     end
 
-    return math.min((1 / math.max(baseValue, 0.1)) - 1, 5)
+    local discomfort = item:getDiscomfortModifier()
+    if not discomfort or discomfort <= 0 then
+        return 0
+    end
+
+    return discomfort
 end
 
 function ClothingReductions.calculateWornPenaltyScore(player)
@@ -153,8 +155,7 @@ function ClothingReductions.calculateWornPenaltyScore(player)
 
     for i = 0, wornItems:size() - 1 do
         local item = wornItems:get(i):getItem()
-        totalScore = totalScore + getPenaltyScore(item, "RunSpeed")
-        totalScore = totalScore + getPenaltyScore(item, "CombatSpeed")
+        totalScore = totalScore + getDiscomfortScore(item)
     end
 
     return totalScore

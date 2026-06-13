@@ -18,6 +18,51 @@ local function resolvePlayer(character)
     return getPlayer()
 end
 
+local function getTraitMultiplier(player, perk)
+    local multiplier = 1
+
+    if player:HasTrait("FastLearner") then
+        multiplier = 1.3
+    end
+
+    if player:HasTrait("SlowLearner") then
+        multiplier = 0.7
+    end
+
+    if player:HasTrait("Pacifist") and (perk:getParent() == Perks.Combat or perk == Perks.Aiming) then
+        multiplier = multiplier * 0.75
+    end
+
+    return multiplier
+end
+
+local function getXpBoostMultiplier(player, perk)
+    local xp = player:getXp()
+    local xpBoostId = xp and xp:getPerkBoost(perk) or 1
+
+    if xpBoostId == 0 then return 0.25 end
+    if xpBoostId == 2 then return 1.33 end
+    if xpBoostId == 3 then return 1.66 end
+
+    return 1
+end
+
+local function awardArmorWearingXP(player, amount)
+    if not player or amount <= 0 then return end
+
+    local perk = Perks.cjsArmorWearing
+    local xp = player:getXp()
+    if not xp then return end
+
+    local sandboxMultiplier = SandboxVars.XpMultiplier or 1
+    local traitMultiplier = getTraitMultiplier(player, perk)
+    local xpBoostMultiplier = getXpBoostMultiplier(player, perk)
+    local skillBookMultiplier = math.max(1, xp:getMultiplier(perk) or 1)
+    local adjustedAmount = amount * sandboxMultiplier * traitMultiplier * xpBoostMultiplier * skillBookMultiplier
+
+    xp:AddXP(perk, adjustedAmount, false, false, true)
+end
+
 local function getBaseModifier(item, debuffType, getterMethod)
     if not item or not item.getModData or not item[getterMethod] then return nil end
 
@@ -131,15 +176,17 @@ local function reduceDebuffs(character, force)
     lastSignature = buildWornSignature(player)
 end
 
-local function getPenaltyScore(item, debuffType)
-    local getterMethod = "get" .. debuffType .. "Modifier"
-    local baseValue = getBaseModifier(item, debuffType, getterMethod)
-
-    if not baseValue or baseValue <= 0 or baseValue >= 1 then
+local function getDiscomfortScore(item)
+    if not item or not item.getDiscomfortModifier then
         return 0
     end
 
-    return math.min((1 / math.max(baseValue, 0.1)) - 1, 5)
+    local discomfort = item:getDiscomfortModifier()
+    if not discomfort or discomfort <= 0 then
+        return 0
+    end
+
+    return discomfort
 end
 
 local function giveArmorWearingXP()
@@ -151,14 +198,13 @@ local function giveArmorWearingXP()
 
     for i = 0, wornItems:size() - 1 do
         local item = wornItems:get(i):getItem()
-        totalXPGained = totalXPGained + getPenaltyScore(item, "RunSpeed")
-        totalXPGained = totalXPGained + getPenaltyScore(item, "CombatSpeed")
+        totalXPGained = totalXPGained + getDiscomfortScore(item)
     end
 
     if totalXPGained <= 0 then return end
 
     local oldLevel = player:getPerkLevel(Perks.cjsArmorWearing)
-    player:getXp():AddXP(Perks.cjsArmorWearing, totalXPGained * (getSandboxVars().XpModifier or 1))
+    awardArmorWearingXP(player, totalXPGained * (getSandboxVars().XpModifier or 1))
 
     if player:getPerkLevel(Perks.cjsArmorWearing) ~= oldLevel then
         lastSignature = nil
