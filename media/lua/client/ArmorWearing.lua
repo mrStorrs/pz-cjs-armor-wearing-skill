@@ -1,5 +1,6 @@
 local MOD_DATA_PREFIX = "cjsAWS_"
 local EPSILON = 0.0001
+local BASE_XP_MULTIPLIER = 40
 local lastSignature = nil
 
 local function getSandboxVars()
@@ -204,7 +205,7 @@ local function giveArmorWearingXP()
     if totalXPGained <= 0 then return end
 
     local oldLevel = player:getPerkLevel(Perks.cjsArmorWearing)
-    awardArmorWearingXP(player, totalXPGained * (getSandboxVars().XpModifier or 1))
+    awardArmorWearingXP(player, totalXPGained * BASE_XP_MULTIPLIER * (getSandboxVars().XpModifier or 1))
 
     if player:getPerkLevel(Perks.cjsArmorWearing) ~= oldLevel then
         lastSignature = nil

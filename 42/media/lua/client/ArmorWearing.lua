@@ -1,6 +1,7 @@
 require("ISClothingReductions")
 
 local clothingReductions = CJSArmorWearingSkill.ClothingReductions
+local BASE_XP_MULTIPLIER = 40
 
 local function getSandboxVars()
     return SandboxVars.cjsArmorWearingSkill or {}
@@ -72,7 +73,7 @@ local function giveArmorWearingXP()
 
     local oldLevel = player:getPerkLevel(Perks.cjsArmorWearing)
     local xpModifier = getSandboxVars().XpModifier or 1
-    awardArmorWearingXP(player, xpScore * xpModifier)
+    awardArmorWearingXP(player, xpScore * BASE_XP_MULTIPLIER * xpModifier)
 
     if player:getPerkLevel(Perks.cjsArmorWearing) ~= oldLevel then
         clothingReductions.invalidate()

@@ -3,5 +3,5 @@ Sandbox_EN = {
 
 	Sandbox_AWS_Disable_Run_Speed_Reduce = "Disable run speed penalty reduction",
 	Sandbox_AWS_Disable_Combat_Speed_Reduce = "Disable combat speed penalty reduction",
-	Sandbox_AWS_XpModifier = "Armor wearing XP modifier"
+	Sandbox_AWS_XpModifier = "Armor wearing XP multiplier"
 }
