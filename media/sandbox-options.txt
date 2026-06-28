@@ -1,5 +1,15 @@
 VERSION = 1,
 
+option MultiplierConfig.cjsArmorWearing
+{
+	type = double,
+	min = 0.0,
+	max = 1000.0,
+	default = 1.0,
+	page = AWS_Settings,
+	translation = AWS_GlobalXpModifier,
+}
+
 option cjsArmorWearingSkill.XpModifier
 {
 	type = double,
