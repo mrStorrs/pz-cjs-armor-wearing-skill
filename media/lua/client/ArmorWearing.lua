@@ -2,6 +2,7 @@ local MOD_DATA_PREFIX = "cjsAWS_"
 local EPSILON = 0.0001
 local BASE_XP_MULTIPLIER = 40
 local lastSignature = nil
+local CharacterTraits = CharacterTrait or {}
 
 local function getSandboxVars()
     return SandboxVars.cjsArmorWearingSkill or {}
@@ -19,18 +20,22 @@ local function resolvePlayer(character)
     return getPlayer()
 end
 
+local function hasTrait(player, trait)
+    return player and trait and player:hasTrait(trait)
+end
+
 local function getTraitMultiplier(player, perk)
     local multiplier = 1
 
-    if player:HasTrait("FastLearner") then
+    if hasTrait(player, CharacterTraits.FAST_LEARNER) then
         multiplier = 1.3
     end
 
-    if player:HasTrait("SlowLearner") then
+    if hasTrait(player, CharacterTraits.SLOW_LEARNER) then
         multiplier = 0.7
     end
 
-    if player:HasTrait("Pacifist") and (perk:getParent() == Perks.Combat or perk == Perks.Aiming) then
+    if hasTrait(player, CharacterTraits.PACIFIST) and (perk:getParent() == Perks.Combat or perk == Perks.Aiming) then
         multiplier = multiplier * 0.75
     end
 
