@@ -243,6 +243,9 @@ function ClothingReductions.refreshPlayer(player, force)
     restoreUnusedDiscomfortTypes(desiredDiscomfortByType)
     applyDiscomfortReductions(desiredDiscomfortByType)
 
+    -- B42.19 caches worn clothing combat modifiers on the character.
+    player:updateSpeedModifiers()
+
     lastSignature = buildWornSignature(player)
     ClothingReductions.lastRefreshAt = getTimestamp()
 end
