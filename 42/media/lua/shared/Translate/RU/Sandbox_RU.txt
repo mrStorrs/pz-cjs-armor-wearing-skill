@@ -3,6 +3,6 @@ Sandbox_RU = {
 
 	Sandbox_AWS_Disable_Run_Speed_Reduce = "Отключить уменьшение скорости бега",
 	Sandbox_AWS_Disable_Combat_Speed_Reduce = "Отключить уменьшение скорости атаки",
-	Sandbox_AWS_XpModifier = "Множитель опыта для навыка ношения брони",
-	Sandbox_AWS_GlobalXpModifier = "Глобальный множитель опыта ношения брони"
+	Sandbox_AWS_XpMultiplier = "Множитель опыта ношения брони",
+	Sandbox_AWS_XpMultiplier_tooltip = "Используется, когда множитель опыта настроен отдельно для каждого навыка; игнорируется, пока включён глобальный множитель опыта."
 }

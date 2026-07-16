@@ -7,17 +7,16 @@ option MultiplierConfig.cjsArmorWearing
 	max = 1000.0,
 	default = 1.0,
 	page = AWS_Settings,
-	translation = AWS_GlobalXpModifier,
+	translation = AWS_XpMultiplier,
 }
 
+/* Retain the retired option ID so existing saves load without warnings. */
 option cjsArmorWearingSkill.XpModifier
 {
 	type = double,
 	min = 0.1,
 	max = 1000,
 	default = 1,
-	page = AWS_Settings,
-	translation = AWS_XpModifier,
 }
 
 option cjsArmorWearingSkill.DisableRunSpeedReduce
